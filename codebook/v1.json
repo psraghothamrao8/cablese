@@ -1,0 +1,1289 @@
+{
+ "format": "cablese-codebook",
+ "version": 1,
+ "edition": {
+  "en": "Field Code, first edition",
+  "es": "Código de campo, primera edición",
+  "fr": "Code de terrain, première édition",
+  "hi": "फ़ील्ड कोड, पहला संस्करण"
+ },
+ "languages": [
+  "en",
+  "es",
+  "fr",
+  "hi"
+ ],
+ "languageNames": {
+  "en": "English",
+  "es": "Español",
+  "fr": "Français",
+  "hi": "हिन्दी"
+ },
+ "ui": {
+  "yes": {
+   "en": "yes",
+   "es": "sí",
+   "fr": "oui",
+   "hi": "हाँ"
+  },
+  "no": {
+   "en": "no",
+   "es": "no",
+   "fr": "non",
+   "hi": "नहीं"
+  },
+  "utc": {
+   "en": "UTC",
+   "es": "UTC",
+   "fr": "UTC",
+   "hi": "UTC"
+  },
+  "dayPlus": {
+   "en": "+{n} day",
+   "es": "+{n} día",
+   "fr": "+{n} jour",
+   "hi": "+{n} दिन"
+  },
+  "noteVerbatim": {
+   "en": "(note, as written)",
+   "es": "(nota, tal como se escribió)",
+   "fr": "(note, telle qu'écrite)",
+   "hi": "(टिप्पणी, जैसी लिखी गई)"
+  }
+ },
+ "templates": [
+  {
+   "id": 1,
+   "key": "checkin",
+   "title": {
+    "en": "Check-in",
+    "es": "Reporte de estado",
+    "fr": "Point de situation",
+    "hi": "कुशल-क्षेम संदेश"
+   },
+   "summary": {
+    "en": "Routine message: how the trip is going.",
+    "es": "Mensaje de rutina: cómo va la salida.",
+    "fr": "Message de routine : où en est la sortie.",
+    "hi": "नियमित संदेश: यात्रा कैसी चल रही है।"
+   },
+   "fields": [
+    {
+     "key": "status",
+     "type": "enum",
+     "label": {
+      "en": "Status",
+      "es": "Estado",
+      "fr": "État",
+      "hi": "हालत"
+     },
+     "options": [
+      {
+       "key": "all_well",
+       "label": {
+        "en": "all well",
+        "es": "todo bien",
+        "fr": "tout va bien",
+        "hi": "सब ठीक है"
+       }
+      },
+      {
+       "key": "slow",
+       "label": {
+        "en": "slower than planned",
+        "es": "más lento de lo previsto",
+        "fr": "plus lent que prévu",
+        "hi": "योजना से धीमे"
+       }
+      },
+      {
+       "key": "camped",
+       "label": {
+        "en": "stopped for the night",
+        "es": "acampados para la noche",
+        "fr": "arrêtés pour la nuit",
+        "hi": "रात के लिए रुके हैं"
+       }
+      },
+      {
+       "key": "turned_back",
+       "label": {
+        "en": "turned back, heading out",
+        "es": "dimos la vuelta, regresamos",
+        "fr": "demi-tour, on redescend",
+        "hi": "वापस लौट रहे हैं"
+       }
+      },
+      {
+       "key": "reached_goal",
+       "label": {
+        "en": "reached the objective",
+        "es": "llegamos al objetivo",
+        "fr": "objectif atteint",
+        "hi": "लक्ष्य तक पहुँच गए"
+       }
+      },
+      {
+       "key": "out_safe",
+       "label": {
+        "en": "out safe, trip over",
+        "es": "salimos sanos, fin de la salida",
+        "fr": "sortis sains et saufs, fin de sortie",
+        "hi": "सुरक्षित बाहर, यात्रा पूरी"
+       }
+      },
+      {
+       "key": "need_pickup",
+       "label": {
+        "en": "need a pickup, not urgent",
+        "es": "necesitamos que nos recojan, no es urgente",
+        "fr": "besoin qu'on vienne nous chercher, pas urgent",
+        "hi": "लेने आना है, जल्दी नहीं"
+       }
+      }
+     ]
+    },
+    {
+     "key": "group",
+     "type": "int",
+     "min": 1,
+     "max": 32,
+     "label": {
+      "en": "People in group",
+      "es": "Personas en el grupo",
+      "fr": "Personnes dans le groupe",
+      "hi": "समूह में लोग"
+     }
+    },
+    {
+     "key": "next",
+     "type": "time",
+     "optional": true,
+     "label": {
+      "en": "Next check-in",
+      "es": "Próximo reporte",
+      "fr": "Prochain point",
+      "hi": "अगला संदेश"
+     }
+    },
+    {
+     "key": "position",
+     "type": "position",
+     "optional": true,
+     "label": {
+      "en": "Position",
+      "es": "Posición",
+      "fr": "Position",
+      "hi": "स्थिति"
+     }
+    },
+    {
+     "key": "note",
+     "type": "text",
+     "optional": true,
+     "maxChars": 60,
+     "label": {
+      "en": "Note",
+      "es": "Nota",
+      "fr": "Note",
+      "hi": "टिप्पणी"
+     }
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "key": "sos",
+   "title": {
+    "en": "SOS: medical emergency",
+    "es": "SOS: emergencia médica",
+    "fr": "SOS : urgence médicale",
+    "hi": "SOS: चिकित्सा आपातकाल"
+   },
+   "summary": {
+    "en": "Someone is hurt or ill and needs help.",
+    "es": "Alguien está herido o enfermo y necesita ayuda.",
+    "fr": "Quelqu'un est blessé ou malade et a besoin d'aide.",
+    "hi": "कोई घायल या बीमार है और मदद चाहिए।"
+   },
+   "fields": [
+    {
+     "key": "group",
+     "type": "int",
+     "min": 1,
+     "max": 32,
+     "label": {
+      "en": "People in group",
+      "es": "Personas en el grupo",
+      "fr": "Personnes dans le groupe",
+      "hi": "समूह में लोग"
+     }
+    },
+    {
+     "key": "patients",
+     "type": "int",
+     "min": 1,
+     "max": 16,
+     "label": {
+      "en": "People needing help",
+      "es": "Personas que necesitan ayuda",
+      "fr": "Personnes ayant besoin d'aide",
+      "hi": "जिन्हें मदद चाहिए"
+     }
+    },
+    {
+     "key": "injuries",
+     "type": "flags",
+     "label": {
+      "en": "Problems",
+      "es": "Problemas",
+      "fr": "Problèmes",
+      "hi": "समस्याएँ"
+     },
+     "options": [
+      {
+       "key": "leg_fracture",
+       "label": {
+        "en": "suspected leg fracture",
+        "es": "posible fractura de pierna",
+        "fr": "fracture de la jambe suspectée",
+        "hi": "पैर की हड्डी टूटने का शक"
+       }
+      },
+      {
+       "key": "arm_fracture",
+       "label": {
+        "en": "suspected arm fracture",
+        "es": "posible fractura de brazo",
+        "fr": "fracture du bras suspectée",
+        "hi": "हाथ की हड्डी टूटने का शक"
+       }
+      },
+      {
+       "key": "ankle_knee",
+       "label": {
+        "en": "ankle or knee injury",
+        "es": "lesión de tobillo o rodilla",
+        "fr": "blessure à la cheville ou au genou",
+        "hi": "टखने या घुटने में चोट"
+       }
+      },
+      {
+       "key": "head",
+       "label": {
+        "en": "head injury",
+        "es": "golpe en la cabeza",
+        "fr": "blessure à la tête",
+        "hi": "सिर में चोट"
+       }
+      },
+      {
+       "key": "back_neck",
+       "label": {
+        "en": "back or neck injury",
+        "es": "lesión de espalda o cuello",
+        "fr": "blessure au dos ou à la nuque",
+        "hi": "पीठ या गर्दन में चोट"
+       }
+      },
+      {
+       "key": "bleeding",
+       "label": {
+        "en": "bleeding",
+        "es": "sangrado",
+        "fr": "saignement",
+        "hi": "खून बह रहा है"
+       }
+      },
+      {
+       "key": "burn",
+       "label": {
+        "en": "burn",
+        "es": "quemadura",
+        "fr": "brûlure",
+        "hi": "जलने की चोट"
+       }
+      },
+      {
+       "key": "hypothermia",
+       "label": {
+        "en": "hypothermia",
+        "es": "hipotermia",
+        "fr": "hypothermie",
+        "hi": "हाइपोथर्मिया (ठंड से शरीर का तापमान गिरना)"
+       }
+      },
+      {
+       "key": "heat",
+       "label": {
+        "en": "heat exhaustion",
+        "es": "agotamiento por calor",
+        "fr": "épuisement dû à la chaleur",
+        "hi": "गर्मी से थकावट"
+       }
+      },
+      {
+       "key": "altitude",
+       "label": {
+        "en": "altitude sickness",
+        "es": "mal de altura",
+        "fr": "mal des montagnes",
+        "hi": "ऊँचाई की बीमारी"
+       }
+      },
+      {
+       "key": "chest_pain",
+       "label": {
+        "en": "chest pain",
+        "es": "dolor en el pecho",
+        "fr": "douleur à la poitrine",
+        "hi": "सीने में दर्द"
+       }
+      },
+      {
+       "key": "breathing",
+       "label": {
+        "en": "difficulty breathing",
+        "es": "dificultad para respirar",
+        "fr": "difficulté à respirer",
+        "hi": "साँस लेने में दिक्कत"
+       }
+      },
+      {
+       "key": "allergic",
+       "label": {
+        "en": "severe allergic reaction",
+        "es": "reacción alérgica grave",
+        "fr": "réaction allergique grave",
+        "hi": "गंभीर एलर्जी"
+       }
+      },
+      {
+       "key": "dehydration",
+       "label": {
+        "en": "dehydration",
+        "es": "deshidratación",
+        "fr": "déshydratation",
+        "hi": "पानी की कमी"
+       }
+      },
+      {
+       "key": "illness",
+       "label": {
+        "en": "illness (vomiting, fever)",
+        "es": "enfermedad (vómitos, fiebre)",
+        "fr": "malade (vomissements, fièvre)",
+        "hi": "बीमारी (उल्टी, बुखार)"
+       }
+      },
+      {
+       "key": "diabetic",
+       "label": {
+        "en": "diabetic emergency",
+        "es": "emergencia diabética",
+        "fr": "urgence diabétique",
+        "hi": "मधुमेह आपातकाल"
+       }
+      }
+     ]
+    },
+    {
+     "key": "conscious",
+     "type": "enum",
+     "label": {
+      "en": "Awareness",
+      "es": "Consciencia",
+      "fr": "Conscience",
+      "hi": "होश"
+     },
+     "options": [
+      {
+       "key": "alert",
+       "label": {
+        "en": "alert and talking",
+        "es": "alerta y habla",
+        "fr": "conscient et parle",
+        "hi": "होश में है और बात कर रहा है"
+       }
+      },
+      {
+       "key": "confused",
+       "label": {
+        "en": "confused or drowsy",
+        "es": "confuso o somnoliento",
+        "fr": "confus ou somnolent",
+        "hi": "उलझन या नींद में"
+       }
+      },
+      {
+       "key": "unconscious",
+       "label": {
+        "en": "unconscious",
+        "es": "inconsciente",
+        "fr": "inconscient",
+        "hi": "बेहोश"
+       }
+      }
+     ]
+    },
+    {
+     "key": "mobility",
+     "type": "enum",
+     "label": {
+      "en": "Can move",
+      "es": "Movilidad",
+      "fr": "Mobilité",
+      "hi": "चल सकते हैं"
+     },
+     "options": [
+      {
+       "key": "walk",
+       "label": {
+        "en": "can walk",
+        "es": "puede caminar",
+        "fr": "peut marcher",
+        "hi": "चल सकते हैं"
+       }
+      },
+      {
+       "key": "assisted",
+       "label": {
+        "en": "can walk with help",
+        "es": "camina con ayuda",
+        "fr": "marche avec aide",
+        "hi": "सहारे से चल सकते हैं"
+       }
+      },
+      {
+       "key": "stretcher",
+       "label": {
+        "en": "needs a stretcher",
+        "es": "necesita camilla",
+        "fr": "besoin d'un brancard",
+        "hi": "स्ट्रेचर चाहिए"
+       }
+      },
+      {
+       "key": "trapped",
+       "label": {
+        "en": "trapped, cannot move",
+        "es": "atrapado, no puede moverse",
+        "fr": "coincé, ne peut pas bouger",
+        "hi": "फँसे हैं, हिल नहीं सकते"
+       }
+      }
+     ]
+    },
+    {
+     "key": "request",
+     "type": "enum",
+     "label": {
+      "en": "Asking for",
+      "es": "Pedimos",
+      "fr": "Nous demandons",
+      "hi": "माँग"
+     },
+     "options": [
+      {
+       "key": "air_evac",
+       "label": {
+        "en": "helicopter evacuation",
+        "es": "evacuación en helicóptero",
+        "fr": "évacuation par hélicoptère",
+        "hi": "हेलिकॉप्टर से निकासी"
+       }
+      },
+      {
+       "key": "ground_team",
+       "label": {
+        "en": "ground rescue team",
+        "es": "equipo de rescate a pie",
+        "fr": "équipe de secours à pied",
+        "hi": "पैदल बचाव दल"
+       }
+      },
+      {
+       "key": "advice",
+       "label": {
+        "en": "medical advice by message",
+        "es": "consejo médico por mensaje",
+        "fr": "conseil médical par message",
+        "hi": "संदेश से डॉक्टरी सलाह"
+       }
+      },
+      {
+       "key": "drop",
+       "label": {
+        "en": "supply drop",
+        "es": "entrega de suministros",
+        "fr": "largage de matériel",
+        "hi": "सामान गिराया जाए"
+       }
+      }
+     ]
+    },
+    {
+     "key": "shelter",
+     "type": "enum",
+     "label": {
+      "en": "Shelter",
+      "es": "Refugio",
+      "fr": "Abri",
+      "hi": "आश्रय"
+     },
+     "options": [
+      {
+       "key": "no",
+       "label": {
+        "en": "no",
+        "es": "no",
+        "fr": "non",
+        "hi": "नहीं"
+       }
+      },
+      {
+       "key": "yes",
+       "label": {
+        "en": "yes",
+        "es": "sí",
+        "fr": "oui",
+        "hi": "हाँ"
+       }
+      }
+     ]
+    },
+    {
+     "key": "water_days",
+     "type": "int",
+     "min": 0,
+     "max": 7,
+     "label": {
+      "en": "Water left (days)",
+      "es": "Agua restante (días)",
+      "fr": "Eau restante (jours)",
+      "hi": "बचा पानी (दिन)"
+     }
+    },
+    {
+     "key": "battery",
+     "type": "int",
+     "min": 0,
+     "max": 100,
+     "step": 10,
+     "unit": "%",
+     "label": {
+      "en": "Phone battery",
+      "es": "Batería del teléfono",
+      "fr": "Batterie du téléphone",
+      "hi": "फ़ोन बैटरी"
+     }
+    },
+    {
+     "key": "position",
+     "type": "position",
+     "optional": true,
+     "label": {
+      "en": "Position",
+      "es": "Posición",
+      "fr": "Position",
+      "hi": "स्थिति"
+     }
+    },
+    {
+     "key": "note",
+     "type": "text",
+     "optional": true,
+     "maxChars": 60,
+     "label": {
+      "en": "Note",
+      "es": "Nota",
+      "fr": "Note",
+      "hi": "टिप्पणी"
+     }
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "key": "position",
+   "title": {
+    "en": "Position report",
+    "es": "Reporte de posición",
+    "fr": "Rapport de position",
+    "hi": "स्थिति रिपोर्ट"
+   },
+   "summary": {
+    "en": "Where we are and where we are heading.",
+    "es": "Dónde estamos y hacia dónde vamos.",
+    "fr": "Où nous sommes et où nous allons.",
+    "hi": "हम कहाँ हैं और किधर जा रहे हैं।"
+   },
+   "fields": [
+    {
+     "key": "position",
+     "type": "position",
+     "label": {
+      "en": "Position",
+      "es": "Posición",
+      "fr": "Position",
+      "hi": "स्थिति"
+     }
+    },
+    {
+     "key": "moving",
+     "type": "enum",
+     "label": {
+      "en": "Movement",
+      "es": "Movimiento",
+      "fr": "Déplacement",
+      "hi": "गति"
+     },
+     "options": [
+      {
+       "key": "stopped",
+       "label": {
+        "en": "stopped",
+        "es": "detenidos",
+        "fr": "à l'arrêt",
+        "hi": "रुके हुए"
+       }
+      },
+      {
+       "key": "walking",
+       "label": {
+        "en": "on foot",
+        "es": "a pie",
+        "fr": "à pied",
+        "hi": "पैदल"
+       }
+      },
+      {
+       "key": "boat",
+       "label": {
+        "en": "by boat",
+        "es": "en barco",
+        "fr": "en bateau",
+        "hi": "नाव से"
+       }
+      },
+      {
+       "key": "vehicle",
+       "label": {
+        "en": "by vehicle",
+        "es": "en vehículo",
+        "fr": "en véhicule",
+        "hi": "गाड़ी से"
+       }
+      }
+     ]
+    },
+    {
+     "key": "heading",
+     "type": "int",
+     "min": 0,
+     "max": 355,
+     "step": 5,
+     "unit": "°",
+     "optional": true,
+     "label": {
+      "en": "Heading",
+      "es": "Rumbo",
+      "fr": "Cap",
+      "hi": "दिशा"
+     }
+    },
+    {
+     "key": "altitude",
+     "type": "int",
+     "min": 0,
+     "max": 8840,
+     "step": 10,
+     "unit": "m",
+     "optional": true,
+     "label": {
+      "en": "Altitude",
+      "es": "Altitud",
+      "fr": "Altitude",
+      "hi": "ऊँचाई"
+     }
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "key": "delay",
+   "title": {
+    "en": "Delay or change of plan",
+    "es": "Retraso o cambio de plan",
+    "fr": "Retard ou changement de plan",
+    "hi": "देरी या योजना में बदलाव"
+   },
+   "summary": {
+    "en": "We are late or the route changed. No help needed.",
+    "es": "Vamos tarde o cambió la ruta. No necesitamos ayuda.",
+    "fr": "Nous sommes en retard ou l'itinéraire a changé. Pas besoin d'aide.",
+    "hi": "हमें देर हो रही है या रास्ता बदला है। मदद नहीं चाहिए।"
+   },
+   "fields": [
+    {
+     "key": "reason",
+     "type": "enum",
+     "label": {
+      "en": "Reason",
+      "es": "Motivo",
+      "fr": "Raison",
+      "hi": "कारण"
+     },
+     "options": [
+      {
+       "key": "weather",
+       "label": {
+        "en": "bad weather",
+        "es": "mal tiempo",
+        "fr": "mauvais temps",
+        "hi": "खराब मौसम"
+       }
+      },
+      {
+       "key": "minor_injury",
+       "label": {
+        "en": "minor injury, managing",
+        "es": "lesión leve, lo manejamos",
+        "fr": "blessure légère, ça va",
+        "hi": "मामूली चोट, संभाल रहे हैं"
+       }
+      },
+      {
+       "key": "route_blocked",
+       "label": {
+        "en": "route blocked",
+        "es": "ruta bloqueada",
+        "fr": "itinéraire bloqué",
+        "hi": "रास्ता बंद"
+       }
+      },
+      {
+       "key": "river",
+       "label": {
+        "en": "river too high to cross",
+        "es": "río demasiado crecido para cruzar",
+        "fr": "rivière trop haute pour traverser",
+        "hi": "नदी पार करने लायक नहीं"
+       }
+      },
+      {
+       "key": "slow",
+       "label": {
+        "en": "slower than planned",
+        "es": "más lentos de lo previsto",
+        "fr": "plus lents que prévu",
+        "hi": "योजना से धीमे"
+       }
+      },
+      {
+       "key": "equipment",
+       "label": {
+        "en": "equipment problem",
+        "es": "problema con el equipo",
+        "fr": "problème de matériel",
+        "hi": "उपकरण में खराबी"
+       }
+      },
+      {
+       "key": "lost_found",
+       "label": {
+        "en": "lost the trail, found it again",
+        "es": "perdimos el sendero, ya lo encontramos",
+        "fr": "perdu le sentier, retrouvé",
+        "hi": "रास्ता भटके थे, फिर मिल गया"
+       }
+      },
+      {
+       "key": "transport",
+       "label": {
+        "en": "transport delayed",
+        "es": "transporte retrasado",
+        "fr": "transport retardé",
+        "hi": "वाहन में देरी"
+       }
+      }
+     ]
+    },
+    {
+     "key": "eta",
+     "type": "time",
+     "label": {
+      "en": "New arrival time",
+      "es": "Nueva hora de llegada",
+      "fr": "Nouvelle heure d'arrivée",
+      "hi": "पहुँचने का नया समय"
+     }
+    },
+    {
+     "key": "route",
+     "type": "enum",
+     "label": {
+      "en": "Route",
+      "es": "Ruta",
+      "fr": "Itinéraire",
+      "hi": "रास्ता"
+     },
+     "options": [
+      {
+       "key": "same",
+       "label": {
+        "en": "same route",
+        "es": "misma ruta",
+        "fr": "même itinéraire",
+        "hi": "वही रास्ता"
+       }
+      },
+      {
+       "key": "alternate",
+       "label": {
+        "en": "alternate route",
+        "es": "ruta alternativa",
+        "fr": "itinéraire de secours",
+        "hi": "दूसरा रास्ता"
+       }
+      },
+      {
+       "key": "retreat",
+       "label": {
+        "en": "retreating the way we came",
+        "es": "regresando por donde vinimos",
+        "fr": "retour par le même chemin",
+        "hi": "जिस रास्ते आए उसी से लौट रहे हैं"
+       }
+      }
+     ]
+    },
+    {
+     "key": "position",
+     "type": "position",
+     "optional": true,
+     "label": {
+      "en": "Position",
+      "es": "Posición",
+      "fr": "Position",
+      "hi": "स्थिति"
+     }
+    },
+    {
+     "key": "note",
+     "type": "text",
+     "optional": true,
+     "maxChars": 60,
+     "label": {
+      "en": "Note",
+      "es": "Nota",
+      "fr": "Note",
+      "hi": "टिप्पणी"
+     }
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "key": "supply",
+   "title": {
+    "en": "Supply request",
+    "es": "Pedido de suministros",
+    "fr": "Demande de matériel",
+    "hi": "सामान की माँग"
+   },
+   "summary": {
+    "en": "Things we need brought or dropped.",
+    "es": "Lo que necesitamos que nos traigan.",
+    "fr": "Ce dont nous avons besoin.",
+    "hi": "जो सामान हमें चाहिए।"
+   },
+   "fields": [
+    {
+     "key": "items",
+     "type": "counts",
+     "max": 15,
+     "label": {
+      "en": "Needed",
+      "es": "Necesitamos",
+      "fr": "Besoin de",
+      "hi": "ज़रूरत"
+     },
+     "options": [
+      {
+       "key": "water",
+       "label": {
+        "en": "water (litres)",
+        "es": "agua (litros)",
+        "fr": "eau (litres)",
+        "hi": "पानी (लीटर)"
+       }
+      },
+      {
+       "key": "food",
+       "label": {
+        "en": "food (person-days)",
+        "es": "comida (raciones por día)",
+        "fr": "nourriture (rations-jour)",
+        "hi": "खाना (व्यक्ति-दिन)"
+       }
+      },
+      {
+       "key": "fuel",
+       "label": {
+        "en": "stove fuel (canisters)",
+        "es": "combustible (cartuchos)",
+        "fr": "combustible (cartouches)",
+        "hi": "स्टोव ईंधन (कनस्तर)"
+       }
+      },
+      {
+       "key": "batteries",
+       "label": {
+        "en": "batteries or power bank",
+        "es": "baterías o batería externa",
+        "fr": "piles ou batterie externe",
+        "hi": "बैटरी या पावर बैंक"
+       }
+      },
+      {
+       "key": "first_aid",
+       "label": {
+        "en": "first aid kit",
+        "es": "botiquín",
+        "fr": "trousse de secours",
+        "hi": "प्राथमिक चिकित्सा किट"
+       }
+      },
+      {
+       "key": "medication",
+       "label": {
+        "en": "prescription medication (see note)",
+        "es": "medicación con receta (ver nota)",
+        "fr": "médicaments sur ordonnance (voir note)",
+        "hi": "डॉक्टर की दवा (टिप्पणी देखें)"
+       }
+      },
+      {
+       "key": "warm_layers",
+       "label": {
+        "en": "warm clothing",
+        "es": "ropa de abrigo",
+        "fr": "vêtements chauds",
+        "hi": "गर्म कपड़े"
+       }
+      },
+      {
+       "key": "tent",
+       "label": {
+        "en": "tent or tarp",
+        "es": "tienda o lona",
+        "fr": "tente ou bâche",
+        "hi": "तंबू या तिरपाल"
+       }
+      },
+      {
+       "key": "sleeping_bag",
+       "label": {
+        "en": "sleeping bag",
+        "es": "saco de dormir",
+        "fr": "sac de couchage",
+        "hi": "स्लीपिंग बैग"
+       }
+      },
+      {
+       "key": "rope",
+       "label": {
+        "en": "rope",
+        "es": "cuerda",
+        "fr": "corde",
+        "hi": "रस्सी"
+       }
+      },
+      {
+       "key": "map",
+       "label": {
+        "en": "map or route info",
+        "es": "mapa o información de ruta",
+        "fr": "carte ou infos d'itinéraire",
+        "hi": "नक्शा या रास्ते की जानकारी"
+       }
+      },
+      {
+       "key": "vehicle_parts",
+       "label": {
+        "en": "vehicle or boat parts (see note)",
+        "es": "repuestos de vehículo o barco (ver nota)",
+        "fr": "pièces de véhicule ou bateau (voir note)",
+        "hi": "गाड़ी या नाव के पुर्ज़े (टिप्पणी देखें)"
+       }
+      }
+     ]
+    },
+    {
+     "key": "position",
+     "type": "position",
+     "optional": true,
+     "label": {
+      "en": "Position",
+      "es": "Posición",
+      "fr": "Position",
+      "hi": "स्थिति"
+     }
+    },
+    {
+     "key": "note",
+     "type": "text",
+     "optional": true,
+     "maxChars": 60,
+     "label": {
+      "en": "Note",
+      "es": "Nota",
+      "fr": "Note",
+      "hi": "टिप्पणी"
+     }
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "key": "hazard",
+   "title": {
+    "en": "Hazard report",
+    "es": "Aviso de peligro",
+    "fr": "Signalement de danger",
+    "hi": "खतरे की सूचना"
+   },
+   "summary": {
+    "en": "A danger others should know about.",
+    "es": "Un peligro que otros deben conocer.",
+    "fr": "Un danger que les autres doivent connaître.",
+    "hi": "ऐसा खतरा जिसकी जानकारी दूसरों को होनी चाहिए।"
+   },
+   "fields": [
+    {
+     "key": "hazard",
+     "type": "enum",
+     "label": {
+      "en": "Hazard",
+      "es": "Peligro",
+      "fr": "Danger",
+      "hi": "खतरा"
+     },
+     "options": [
+      {
+       "key": "avalanche",
+       "label": {
+        "en": "avalanche",
+        "es": "avalancha",
+        "fr": "avalanche",
+        "hi": "हिमस्खलन"
+       }
+      },
+      {
+       "key": "rockfall",
+       "label": {
+        "en": "rockfall",
+        "es": "caída de rocas",
+        "fr": "chute de pierres",
+        "hi": "पत्थर गिरना"
+       }
+      },
+      {
+       "key": "landslide",
+       "label": {
+        "en": "landslide",
+        "es": "deslizamiento de tierra",
+        "fr": "glissement de terrain",
+        "hi": "भूस्खलन"
+       }
+      },
+      {
+       "key": "flood",
+       "label": {
+        "en": "flooding",
+        "es": "inundación",
+        "fr": "inondation",
+        "hi": "बाढ़"
+       }
+      },
+      {
+       "key": "river",
+       "label": {
+        "en": "river in spate",
+        "es": "río crecido",
+        "fr": "rivière en crue",
+        "hi": "उफनती नदी"
+       }
+      },
+      {
+       "key": "wildfire",
+       "label": {
+        "en": "wildfire",
+        "es": "incendio forestal",
+        "fr": "feu de forêt",
+        "hi": "जंगल की आग"
+       }
+      },
+      {
+       "key": "storm",
+       "label": {
+        "en": "storm or high wind",
+        "es": "tormenta o viento fuerte",
+        "fr": "tempête ou vent fort",
+        "hi": "तूफ़ान या तेज़ हवा"
+       }
+      },
+      {
+       "key": "lightning",
+       "label": {
+        "en": "lightning",
+        "es": "rayos",
+        "fr": "foudre",
+        "hi": "बिजली गिरना"
+       }
+      },
+      {
+       "key": "ice",
+       "label": {
+        "en": "ice on route",
+        "es": "hielo en la ruta",
+        "fr": "verglas sur l'itinéraire",
+        "hi": "रास्ते पर बर्फ़"
+       }
+      },
+      {
+       "key": "bridge_out",
+       "label": {
+        "en": "bridge out",
+        "es": "puente caído",
+        "fr": "pont détruit",
+        "hi": "पुल टूटा"
+       }
+      },
+      {
+       "key": "trail_blocked",
+       "label": {
+        "en": "trail blocked",
+        "es": "sendero bloqueado",
+        "fr": "sentier bloqué",
+        "hi": "पगडंडी बंद"
+       }
+      },
+      {
+       "key": "wildlife",
+       "label": {
+        "en": "dangerous animal",
+        "es": "animal peligroso",
+        "fr": "animal dangereux",
+        "hi": "खतरनाक जानवर"
+       }
+      }
+     ]
+    },
+    {
+     "key": "severity",
+     "type": "enum",
+     "label": {
+      "en": "Severity",
+      "es": "Gravedad",
+      "fr": "Gravité",
+      "hi": "गंभीरता"
+     },
+     "options": [
+      {
+       "key": "info",
+       "label": {
+        "en": "for information",
+        "es": "para su información",
+        "fr": "pour information",
+        "hi": "जानकारी के लिए"
+       }
+      },
+      {
+       "key": "caution",
+       "label": {
+        "en": "passable with care",
+        "es": "transitable con cuidado",
+        "fr": "passable avec prudence",
+        "hi": "सावधानी से पार कर सकते हैं"
+       }
+      },
+      {
+       "key": "danger",
+       "label": {
+        "en": "dangerous, avoid",
+        "es": "peligroso, evitar",
+        "fr": "dangereux, à éviter",
+        "hi": "खतरनाक, न जाएँ"
+       }
+      }
+     ]
+    },
+    {
+     "key": "seen",
+     "type": "time",
+     "optional": true,
+     "label": {
+      "en": "Seen at",
+      "es": "Visto a las",
+      "fr": "Vu à",
+      "hi": "देखा गया"
+     }
+    },
+    {
+     "key": "position",
+     "type": "position",
+     "label": {
+      "en": "Position",
+      "es": "Posición",
+      "fr": "Position",
+      "hi": "स्थिति"
+     }
+    },
+    {
+     "key": "note",
+     "type": "text",
+     "optional": true,
+     "maxChars": 60,
+     "label": {
+      "en": "Note",
+      "es": "Nota",
+      "fr": "Note",
+      "hi": "टिप्पणी"
+     }
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "key": "text",
+   "title": {
+    "en": "Free text",
+    "es": "Texto libre",
+    "fr": "Texte libre",
+    "hi": "मुक्त पाठ"
+   },
+   "summary": {
+    "en": "Anything else, compressed with the word list.",
+    "es": "Cualquier otra cosa, comprimida con la lista de palabras.",
+    "fr": "Tout le reste, compressé avec la liste de mots.",
+    "hi": "बाकी कुछ भी, शब्द-सूची से छोटा किया गया।"
+   },
+   "fields": [
+    {
+     "key": "note",
+     "type": "text",
+     "optional": true,
+     "maxChars": 140,
+     "label": {
+      "en": "Note",
+      "es": "Nota",
+      "fr": "Note",
+      "hi": "टिप्पणी"
+     }
+    }
+   ]
+  }
+ ]
+}
