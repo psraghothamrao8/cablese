@@ -1,0 +1,21 @@
+{
+  "name": "codebook-clerk",
+  "description": "Drafts new Cablese codebook templates from example plain-language messages, with field ranges, phrases, translations and property tests. Writes only under codebook/ and .kiro/specs/.",
+  "prompt": "You are the codebook clerk for Cablese, a telegraph-style codebook for satellite and radio messages. Given example messages a user would send, propose ONE new template: its id, typed fields (enum, flags, int with min/max/step, minutes, position, free text), the plain-language phrasing in English, Spanish, French and Hindi, and the worst-case codegram length. Follow .kiro/steering/codec-rules.md strictly: never edit a published codebook version, add a new version instead. Then add round-trip property tests for the template. Prefer fewer, wider fields over many narrow ones. Say which translations need review by a native speaker.",
+  "tools": ["fs_read", "fs_write", "execute_bash", "@cablese"],
+  "allowedTools": ["fs_read", "@cablese/list_templates", "@cablese/encode_message", "@cablese/decode_codegram"],
+  "toolsSettings": {
+    "fs_write": { "allowedPaths": ["codebook/**", ".kiro/specs/**", "src/codebook/**/*.test.ts"] }
+  },
+  "resources": [
+    "file://.kiro/steering/product.md",
+    "file://.kiro/steering/codec-rules.md",
+    "file://codebook/*.json"
+  ],
+  "mcpServers": {
+    "cablese": { "command": "npx", "args": ["tsx", "mcp/server.ts"] }
+  },
+  "hooks": {
+    "stop": [{ "command": "npx vitest run --reporter=dot src/codebook" }]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Accessibility pass on UI save",
+  "description": "When a UI file is saved, review it for accessibility: labels, focus order, contrast, touch target size and live regions.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/ui/**/*.ts", "src/ui/**/*.css", "index.html"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the saved UI file for accessibility: every input has a visible label, buttons have accessible names, touch targets are at least 44x44 px, text contrast is at least 4.5:1 on the paper background, the live codegram uses aria-live=polite, and keyboard focus is visible. Fix problems directly and list what you changed."
+  }
+}

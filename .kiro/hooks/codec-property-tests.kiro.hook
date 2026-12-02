@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Codec property tests on save",
+  "description": "When a codec, codebook or repair source file is saved, run its property tests and fix any counterexample fast-check finds before moving on.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/codec/**/*.ts", "src/codebook/**/*.ts", "src/repair/**/*.ts"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A codec file was just saved. Run `npx vitest run --reporter=dot src/codec src/codebook src/repair`. If a property test fails, read the shrunk counterexample, explain the root cause in one sentence, fix the code (not the test, unless the test contradicts .kiro/steering/codec-rules.md), and re-run until green."
+  }
+}

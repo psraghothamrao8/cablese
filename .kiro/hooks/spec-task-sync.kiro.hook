@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Keep the Kiro log current",
+  "description": "When a spec task list changes, append a dated line to docs/KIRO_LOG.md saying which tasks were completed and by whom.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [".kiro/specs/*/tasks.md"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A tasks.md changed. Append one dated line per newly checked task to docs/KIRO_LOG.md in the form `- <date> <spec>: task <n> <title> (done by Kiro)`. Do not rewrite earlier lines."
+  }
+}

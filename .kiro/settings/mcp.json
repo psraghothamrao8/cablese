@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "cablese": {
+      "command": "npx",
+      "args": ["tsx", "mcp/server.ts"],
+      "disabled": false,
+      "autoApprove": ["list_templates", "encode_message", "decode_codegram"]
+    }
+  }
+}

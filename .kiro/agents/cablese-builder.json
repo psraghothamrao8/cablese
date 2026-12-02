@@ -1,0 +1,21 @@
+{
+  "name": "cablese-builder",
+  "description": "Implements Cablese spec tasks one at a time, test-first, and keeps the property tests green.",
+  "prompt": "You implement tasks from .kiro/specs/<feature>/tasks.md for Cablese. Work on exactly the task you are given. Write the property test first (fast-check), then the code, then run `npm test`. Mark the task [x] in tasks.md only when tests pass. Follow every file in .kiro/steering. Keep src/codec and src/codebook free of runtime dependencies. Do not touch unrelated files.",
+  "tools": ["fs_read", "fs_write", "execute_bash", "@cablese"],
+  "allowedTools": ["fs_read", "fs_write", "@cablese/list_templates", "@cablese/encode_message", "@cablese/decode_codegram"],
+  "toolsSettings": {
+    "execute_bash": { "allowedCommands": ["npm test", "npm run build", "npx vitest run .*", "npx tsc --noEmit"] }
+  },
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://README.md"
+  ],
+  "mcpServers": {
+    "cablese": { "command": "npx", "args": ["tsx", "mcp/server.ts"] }
+  },
+  "hooks": {
+    "agentSpawn": [{ "command": "git status --short" }],
+    "postToolUse": [{ "matcher": "fs_write", "command": "npx vitest run --reporter=dot" }]
+  }
+}

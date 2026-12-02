@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Codebook schema and round-trip check",
+  "description": "When a codebook JSON file is saved, validate it against the schema and re-run the round-trip properties for every template.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["codebook/*.json"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A codebook file changed. Run `npx vitest run src/codebook`. Check that no published version was modified (codec rule 3); if a frozen version changed, revert it and put the change in a new version. Report the template count and the longest possible codegram per template."
+  }
+}
