@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cablese design mock</title>
+<script type="module">import '../src/ui/theme.css'</script>
+</head><body>
+<!-- Design reference for the compose-decode-ui spec. Class names and structure here are the contract the UI should follow. Codegram text is placeholder. -->
+<header class="masthead">
+  <div class="wordmark"><h1>Cablese</h1><span class="edition">Field Code · Ed. 1</span></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true">Compose</button>
+    <button role="tab" aria-selected="false">Decode</button>
+    <button role="tab" aria-selected="false">Codebook</button>
+    <button role="tab" aria-selected="false">About</button>
+  </nav>
+</header>
+<main class="page">
+  <p class="lede">In 1890 a cable cost by the word, so merchants sent <em>codes</em> instead of sentences. Your satellite messenger has the same problem. Fill in the report; Cablese turns it into a codegram that fits one message.</p>
+  <div class="grid">
+    <section class="paper card" aria-label="Report">
+      <div class="card-head"><h2>Report</h2><span class="kicker">Template 02</span></div>
+      <div class="templates" role="group" aria-label="Template">
+        <button aria-pressed="false">Check-in</button>
+        <button class="sos" aria-pressed="true">SOS: medical</button>
+        <button aria-pressed="false">Position</button>
+        <button aria-pressed="false">Delay</button>
+        <button aria-pressed="false">Supplies</button>
+        <button aria-pressed="false">Hazard</button>
+        <button aria-pressed="false">Free text</button>
+      </div>
+      <div class="field"><label for="g">People in group</label><input id="g" type="number" value="3"></div>
+      <div class="field"><label for="p">People needing help</label><input id="p" type="number" value="1"></div>
+      <div class="field"><span class="label">Problems</span><div class="chips">
+        <label class="chip"><input type="checkbox" checked>suspected leg fracture</label>
+        <label class="chip"><input type="checkbox" checked>hypothermia</label>
+        <label class="chip"><input type="checkbox">head injury</label>
+        <label class="chip"><input type="checkbox">bleeding</label>
+        <label class="chip"><input type="checkbox">difficulty breathing</label>
+      </div></div>
+      <div class="field"><label for="c">Awareness</label><select id="c"><option>alert and talking</option></select></div>
+      <div class="field"><label for="m">Can move</label><select id="m"><option>needs a stretcher</option></select></div>
+      <div class="field"><label for="r">Asking for</label><select id="r"><option>helicopter evacuation</option></select></div>
+      <div class="field"><label for="pos">Position</label><input id="pos" value="46.55412, 7.97987"><span class="hint">decimal degrees · about 10 m</span></div>
+      <div class="field"><label for="n">Note</label><textarea id="n">below the ridge, orange tent, signal weak</textarea></div>
+    </section>
+    <section class="paper cable" aria-label="Codegram">
+      <div class="cable-top"><div><div class="title">Codegram</div><div class="sub">Cablese Field Code, first edition</div></div><span class="kicker">No. 0417</span></div>
+      <div class="cable-meta">
+        <div><span class="k">Code</span><span class="v">CB-1</span></div>
+        <div><span class="k">Template</span><span class="v">SOS</span></div>
+        <div><span class="k">Groups</span><span class="v">9</span></div>
+        <div><span class="k">Characters</span><span class="v">53</span></div>
+      </div>
+      <div class="groups" aria-live="polite">
+        <span class="group">1M7QK</span><span class="group hot">2XWPA</span><span class="group">9HD4R</span><span class="group">T0ZNE</span><span class="group">55KCV</span><span class="group">B8Q1J</span><span class="group">WMX7F</span><span class="group">3PRGD</span><span class="group">A6</span>
+      </div>
+      <div class="fits">
+        <span class="fit">SMS · <b>53</b>/160</span><span class="fit">inReach · <b>53</b>/160</span><span class="fit">APRS line · <b>53</b>/67</span><span class="stampmark">Checked · CRC-16</span>
+      </div>
+      <div class="compare">
+        <span class="lbl">plain English</span><div class="bar plain"><i style="width:100%"></i></div><span class="n">412 ch</span>
+      </div>
+      <div class="compare" style="border-top:0;padding-top:0">
+        <span class="lbl">codegram</span><div class="bar"><i style="width:12.9%"></i></div><span class="n">53 ch</span>
+      </div>
+      <div class="actions"><button class="btn">Copy</button><button class="btn ghost">Read aloud form</button><button class="btn ghost">Decode it</button></div>
+    </section>
+  </div>
+</main>
+<footer class="colophon">Runs offline in this tab. Nothing you type leaves the device.</footer>
+</body></html>
