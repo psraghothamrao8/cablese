@@ -18,7 +18,7 @@ src/codec/
     int.ts       int codec with step
     time.ts      time codec (3 + 7 bits)
     position.ts  position codec (21 + 22 bits)
-    text.ts      text token codec + 31-symbol alphabet + word matching
+    text.ts      text token codec + 63-symbol alphabet + word matching
   envelope.ts    pack/unpack: [version 4][template 5][fields][CRC]
   base32.ts      Crockford base-32 encode/decode/normalise, groups of 5
   spoken.ts      32-syllable syllabary, word render/parse (25 bits/word)
@@ -61,10 +61,14 @@ field sequence without the codec knowing the codebook.
 
 ### Text token stream (FR10, FR11)
 
-- Alphabet (31 symbols, 5-bit indices 0..30): `a..z` (0..25), space (26),
-  comma (27), period (28), apostrophe (29), question mark (30). End token:
-  flag 1, value 31.
-- Word tokens: 8-bit index into `words-v1` (0..254). The wordlist is passed
+- Alphabet (63 characters, 6-bit indices 0..62): `a..z` (0..25), space
+  (26), digits `0..9` (27..36), and 26 punctuation marks (37..62):
+  comma, period, apostrophe, question mark, exclamation, hyphen,
+  semicolon, colon, slash, plus, at, hash, dollar, percent, ampersand,
+  asterisk, open paren, close paren, tilde, underscore, equals, less,
+  greater, open bracket, close bracket, open brace. Value 63 is the end
+  token (flag 1, value 63).
+- Word tokens: 8-bit index into `words-v1` (0..255). The wordlist is passed
   in by the codebook layer as an array of strings; the text codec itself
   stays data-free (NFR1: no JSON imports inside `src/codec/`).
 - Tokenisation (greedy word matching, case-insensitive): longest prefix of
@@ -72,9 +76,10 @@ field sequence without the codec knowing the codebook.
   character otherwise becomes a letter token. A pure function `tokenise(
   input, words): Err | Token[]` is exposed so the length bound can be
   computed before writing.
-- Character mapping: uppercase -> lowercase; `!` -> `?`, `;` -> `,`, `"` ->
-  `'`, hyphen -> space; digits and any other character are rejected with a
-  `value` error naming the character (FR11). This keeps P7 honest: only
+- Character mapping: uppercase -> lowercase. Any other character outside
+  the 63-symbol alphabet (e.g. `|`, `\`, `` ` ``) is rejected with a
+  `value` error naming the character (FR11). Digits are directly
+  representable, so no digit fold is needed. This keeps P7 honest: only
   encodable strings round-trip verbatim; mapped characters round-trip to
   their canonical form.
 - Length cap: `maxChars` is enforced by the codebook layer (validate),
@@ -134,14 +139,13 @@ sees `Message` (that type belongs to the codebook layer, docs/CODEC_API.md).
   text alphabet) return typed `Err`s with a human-readable `detail`, so
   `validate` can present them directly.
 
-## Discrepancy to resolve before implementation
+## Text fallback decision (resolved)
 
-docs/CODEBOOK_FORMAT.md describes the text character fallback as "6-bit
-character from a 64-symbol alphabet"; this spec pins a 5-bit / 31-symbol
-letter alphabet per the task decision (5-bit letter fallback). Before task
-work starts, update docs/CODEBOOK_FORMAT.md to match (a docs edit, outside
-the four specs' file scope, to be done when implementation begins). The
-property tests are written against the 5-bit scheme.
+docs/CODEBOOK_FORMAT.md is authoritative: the text character fallback is a
+6-bit character code from a 64-symbol space. This spec implements 63
+characters (letters a-z, space, digits 0-9, 26 punctuation marks, indices
+0..62) with value 63 reserved as the end token, so the end token stays
+unambiguous. The property tests are written against the 6-bit scheme.
 
 ## Testing strategy
 

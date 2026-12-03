@@ -73,18 +73,19 @@ server can always return a typed result (docs/CODEC_API.md).
   SHALL return coordinates whose error is at most one quantisation step
   (about 0.0001 degrees, ~10 m).
 - **FR10 — Text tokens.** WHEN a text value is encoded, THE SYSTEM SHALL
-  emit a token stream: each token starts with 1 flag bit; flag 0 is followed
-  by an 8-bit index into `words-v1` (0..254), flag 1 is followed by a 5-bit
-  letter index into a 31-symbol alphabet (letters a-z plus space, comma,
-  period, apostrophe, question mark; values 0..30); the stream ends with a
-  dedicated end token (flag 1, value 31) that is unambiguous with any
-  content token.
-- **FR11 — Text fallback rules.** IF a character outside the 31-symbol
-  alphabet appears in a text value, THE SYSTEM SHALL map it deterministically
-  (uppercase to lowercase, and a documented punctuation fold), and IF a
-  character cannot be mapped, THE SYSTEM SHALL reject the value with a typed
-  error; round-trip fidelity is guaranteed for strings already inside the
-  31-symbol alphabet (lowercase letters and the five listed symbols).
+  emit a token stream: each token starts with 1 flag bit; flag 0 is
+  followed by an 8-bit index into `words-v1` (0..255), flag 1 is followed
+  by a 6-bit character code (0..62) into a 63-symbol alphabet (letters
+  a-z, space, digits 0-9 and 26 punctuation marks; value 63 is the
+  dedicated end token, so the end token is unambiguous with any content
+  token).
+- **FR11 — Text fallback rules.** IF a character outside the 63-symbol
+  alphabet appears in a text value, THE SYSTEM SHALL map it
+  deterministically (uppercase to lowercase), and IF a character cannot
+  be mapped, THE SYSTEM SHALL reject the value with a typed error
+  naming the character; round-trip fidelity is guaranteed for strings
+  already inside the 63-symbol alphabet (lowercase letters, space,
+  digits and the 26 punctuation marks).
 - **FR12 — Presence bit.** WHEN a field with `"optional": true` is encoded,
   THE SYSTEM SHALL write 1 presence bit first: 1 = present (value follows),
   0 = absent; WHEN absent, THE SYSTEM SHALL write no value bits.

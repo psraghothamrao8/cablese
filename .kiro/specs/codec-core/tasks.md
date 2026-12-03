@@ -43,13 +43,15 @@ layer will supply real ones.
 - [ ] 3.6 `position`: test FR9 (21 + 22 bits, scaling, fixed-point decode);
       property: random lat/lon decode error <= one quantisation step and
       encode(decode(x)) is a fixed point. (FR9)
-- [ ] 3.7 `text`: define the 31-symbol alphabet and mapping table; test
-      FR11 (uppercase folding, punctuation fold, digit rejection with a
-      named character). (FR10, FR11)
+- [ ] 3.7 `text`: define the 63-character alphabet (6-bit codes 0..62,
+      value 63 = end token) and mapping table; test FR11 (uppercase
+      folding, digits accepted, unmappable character such as `|`
+      rejected with a named character). (FR10, FR11)
 - [ ] 3.8 `text`: implement tokenisation (greedy wordlist matching) and
-      the token stream write/read including the end token; property:
-      random encodable strings round trip exactly, and tokenised bit
-      length matches the formula. (FR10, FR11)
+      the token stream write/read including the end token (flag 1,
+      value 63); property: random encodable strings round trip exactly,
+      and tokenised bit length matches the formula (7 bits per char
+      token, 9 bits per word token, 7-bit end token). (FR10, FR11)
 - [ ] 3.9 `presence`: test FR12 (optional fields: 0 = absent, no value
       bits; 1 = present, value follows) for each codec. (FR12)
 
@@ -94,5 +96,6 @@ layer will supply real ones.
       `src/codec/**/*.prop.test.ts` green. (NFR2)
 - [ ] 8.2 Confirm no import in `src/codec/` reaches outside the folder and
       `package.json` gains no runtime dependency (NFR1). (NFR1, NFR3)
-- [ ] 8.3 Update docs/CODEBOOK_FORMAT.md to record the 5-bit letter
-      fallback decision (see design.md, "Discrepancy to resolve"). (FR10)
+- [ ] 8.3 Confirm docs/CODEBOOK_FORMAT.md already documents the 6-bit
+      character fallback and that requirements/design now match it
+      (63 characters, value 63 = end token). (FR10)
