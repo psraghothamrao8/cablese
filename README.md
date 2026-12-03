@@ -3,6 +3,7 @@
 **The telegraph codebook, raised for the satellite age.**
 
 Live app: **https://psraghothamrao8.github.io/cablese/** (works offline in the browser, nothing is uploaded)
+Demo video: **https://youtu.be/4ruNr3pYbJE**
 Kiroween 2026 entry, category **Resurrection**. Built with Kiro.
 
 In the 1890s a cable was paid for by the word, so merchants and shipping lines bought codebooks in which one invented word stood for a whole sentence. The clipped language of the wire was called *cablese*. The telephone made it obsolete.
