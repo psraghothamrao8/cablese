@@ -1,7 +1,7 @@
 import fc from 'fast-check';
 import { describe, it, expect } from 'vitest';
-import { BitWriter } from './bits.ts';
-import { isErr, type WriteResult } from './errors.ts';
+import { BitWriter, type WriteResult } from './bits.ts';
+import { isErr } from './errors.ts';
 import { worstCaseWidth, type FieldSpec } from './width.ts';
 import { encodeEnum, enumWidth } from './fields/enum.ts';
 import { encodeFlags } from './fields/flags.ts';

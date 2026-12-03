@@ -4,8 +4,7 @@ export type WriteResult = Err | null;
 
 /** Largest unsigned value that fits in `width` bits. */
 export function maxValue(width: number): number {
-  if (width === 32) return 0xffffffff;
-  return (1 << width) - 1;
+  return 2 ** width - 1;
 }
 
 /**

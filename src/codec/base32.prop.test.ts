@@ -13,6 +13,7 @@ describe('P2 base-32 round trip', () => {
     fc.assert(
       fc.property(bitsArb, (bits) => {
         const s = encodeBits(bits);
+        if (isErr(s)) return false;
         const d = decode(s);
         if (isErr(d)) return false;
         return d.length === bits.length && d.every((b, i) => b === bits[i]);
@@ -27,7 +28,7 @@ describe('P2 base-32 round trip', () => {
     });
     fc.assert(
       fc.property(bitsArb, mangleArb, (bits, ops) => {
-        const s = encodeBits(bits);
+        const s = encodeBits(bits) as string;
         let mangled = '';
         for (let i = 0; i < s.length; i++) {
           const op = ops[i % Math.max(1, ops.length)] ?? 'none';

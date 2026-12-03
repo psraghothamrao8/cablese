@@ -1,5 +1,5 @@
 /** Typed error results shared by every codec. Decoders never throw (FR2, FR16). */
-export type ErrCode = 'truncated' | 'width' | 'value' | 'parse' | 'bad_symbol';
+export type ErrCode = 'truncated' | 'width' | 'value' | 'parse' | 'bad_symbol' | 'crc';
 
 export interface Err {
   code: ErrCode;

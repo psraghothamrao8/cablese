@@ -49,7 +49,7 @@ describe('presence bit (FR12)', () => {
       wc
     );
     const dc = decodeOptional((r) => decodeCounts({ n: 1, max: 15 }, r), new BitReader(wc.bits()));
-    if (!isErr(dc) && dc.present) expect(dc.value.counts).toEqual([7]);
+    if (!isErr(dc) && dc.present) expect(dc.value!.counts).toEqual([7]);
     else expect.fail('counts presence');
 
     // int
@@ -63,14 +63,14 @@ describe('presence bit (FR12)', () => {
     const wt = new BitWriter();
     encodeOptional(true, { day: 1, minutes: 945 }, (v, wr) => encodeTime(v, wr), wt);
     const dt = decodeOptional((r) => decodeTime(r), new BitReader(wt.bits()));
-    if (!isErr(dt) && dt.present) expect(dt.value.minutes).toBe(945);
+    if (!isErr(dt) && dt.present) expect(dt.value!.minutes).toBe(945);
     else expect.fail('time presence');
 
     // position
     const wp = new BitWriter();
     encodeOptional(true, { lat: 1, lon: 2 }, (v, wr) => encodePosition(v, wr), wp);
     const dp = decodeOptional((r) => decodePosition(r), new BitReader(wp.bits()));
-    if (!isErr(dp) && dp.present) expect(dp.value.lat).toBeCloseTo(1, 3);
+    if (!isErr(dp) && dp.present) expect(dp.value!.lat).toBeCloseTo(1, 3);
     else expect.fail('position presence');
 
     // text

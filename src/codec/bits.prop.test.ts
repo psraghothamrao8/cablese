@@ -10,7 +10,7 @@ describe('P1 bit round trip', () => {
     const entryArb = widthArb.chain((width) =>
       fc.record({
         width: fc.constant(width),
-        value: fc.integer({ min: 0, max: width === 32 ? 0x7fffffff : (1 << width) - 1 }),
+        value: fc.integer({ min: 0, max: Math.min(2 ** width - 1, 0x7fffffff) }),
       })
     );
     const entriesArb = fc.array(entryArb, { minLength: 1, maxLength: 50 });

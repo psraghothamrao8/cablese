@@ -7,7 +7,7 @@ describe('Crockford base-32 (FR18, FR19)', () => {
     // every 5-bit value renders to a Crockford symbol; none is I, L, O or U
     for (let v = 0; v < 32; v++) {
       const bits = [0, 0, 0, 0, 0].map((_, i) => (v >> (4 - i)) & 1);
-      const s = encodeBits(bits);
+      const s = encodeBits(bits) as string;
       expect('ILOU'.includes(s)).toBe(false);
     }
   });
