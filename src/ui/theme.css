@@ -228,3 +228,14 @@ footer.colophon { max-width: 1180px; margin: 30px auto 40px; padding: 0 28px; fo
 }
 .codegram-in::placeholder { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 15px; color: var(--ink-3); }
 .chip { font-size: 12.5px; padding: 7px 9px; min-height: 34px; }
+@media (max-width: 560px) {
+  .masthead { padding: 18px 16px 10px; }
+  .wordmark h1 { font-size: 26px; }
+  .tabs { width: 100%; overflow-x: auto; }
+  .tabs button { padding: 10px 9px; font-size: 12px; }
+  .page { padding: 18px 14px; }
+  .group { font-size: 20px; }
+  .cable-meta { grid-template-columns: repeat(2, 1fr); }
+  .report dl { grid-template-columns: 1fr; }
+  .report dt { border-bottom: 0; padding-bottom: 0; }
+}
