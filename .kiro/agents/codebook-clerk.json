@@ -13,7 +13,7 @@
     "file://codebook/*.json"
   ],
   "mcpServers": {
-    "cablese": { "command": "npx", "args": ["tsx", "mcp/server.ts"] }
+    "cablese": { "command": "node", "args": ["--import", "tsx", "mcp/server.ts"] }
   },
   "hooks": {
     "stop": [{ "command": "npx vitest run --reporter=dot src/codebook" }]

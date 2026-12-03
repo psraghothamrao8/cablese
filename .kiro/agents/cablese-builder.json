@@ -12,7 +12,7 @@
     "file://README.md"
   ],
   "mcpServers": {
-    "cablese": { "command": "npx", "args": ["tsx", "mcp/server.ts"] }
+    "cablese": { "command": "node", "args": ["--import", "tsx", "mcp/server.ts"] }
   },
   "hooks": {
     "agentSpawn": [{ "command": "git status --short" }],
