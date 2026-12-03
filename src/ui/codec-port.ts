@@ -1,2 +1,2 @@
-// The only place the UI touches the codec. Point this at '../codebook/index.ts' once the codec lands.
-export { listTemplates, encode, decode, validate, render, plainText } from './dev-stub.ts';
+// The only place the UI touches the codec.
+export { listTemplates, encode, decode, validate, render, plainText } from '../codebook/index.ts';
